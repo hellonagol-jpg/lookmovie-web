@@ -105,10 +105,13 @@
       updateNextEpisodeButton(item);
     }
     copyTitleForSearch(item, label);
-    const targetUrl = encodeURIComponent('https://lookmovie.ag/');
-    const wvcUrl = `wvc-x-callback://open?url=${targetUrl}`;
-    // Launch Web Video Caster on iOS/Android
-    window.location.href = wvcUrl;
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+    if (isMobile) {
+      const targetUrl = encodeURIComponent('https://lookmovie.ag/');
+      window.location.href = `wvc-x-callback://open?url=${targetUrl}`;
+    } else {
+      window.open('https://lookmovie.ag/', '_blank', 'noopener');
+    }
   };
 
   const updateNextEpisodeButton = (item) => {

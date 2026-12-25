@@ -969,3 +969,22 @@ button, input, select, a {
     min-height: 460px;
   }
 }
+
+@media (min-width: 980px) {
+  .poster-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .poster-card {
+    flex: 0 0 156px;
+    width: 156px;
+    min-width: 156px;
+    max-width: 156px;
+  }
+  .poster-wrap {
+    height: 234px;
+  }
+  .poster-card:hover {
+    transform: translateY(-4px);
+  }
+}
