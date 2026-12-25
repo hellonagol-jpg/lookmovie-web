@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lookmovie-pwa-v1';
+const CACHE_NAME = 'lookmovie-pwa-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',

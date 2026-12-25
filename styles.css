@@ -405,6 +405,7 @@ button, input, select, a {
 
 .shelf-track {
   display: flex;
+  align-items: flex-start;
   gap: 11px;
   overflow-x: auto;
   padding: 0 16px;
@@ -414,6 +415,9 @@ button, input, select, a {
 
 .poster-card {
   flex: 0 0 124px;
+  width: 124px;
+  min-width: 124px;
+  max-width: 124px;
   scroll-snap-align: start;
   cursor: pointer;
   transition: transform 0.14s ease;
@@ -425,7 +429,9 @@ button, input, select, a {
 
 .poster-wrap {
   position: relative;
+  width: 100%;
   aspect-ratio: 2 / 3;
+  height: 186px;
   border-radius: 12px;
   overflow: hidden;
   background: var(--bg-card);
@@ -433,6 +439,8 @@ button, input, select, a {
 }
 
 .poster-wrap img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -511,6 +519,13 @@ button, input, select, a {
 .poster-grid .poster-card {
   flex: initial;
   width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.poster-grid .poster-wrap {
+  height: auto;
+  aspect-ratio: 2 / 3;
 }
 
 .empty-state {
