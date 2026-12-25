@@ -83,17 +83,16 @@
     };
   };
 
-  const lookmovieSearchUrl = (item) => {
-    const q = encodeURIComponent(item.title || '');
-    return `https://lookmovie.ag/movies/search/?q=${q}`;
-  };
+  const getWatchUrl = () => 'https://lookmovie.ag/';
 
-  const lookmovieTvUrl = (item) => {
-    const q = encodeURIComponent(item.title || '');
-    return `https://lookmovie.ag/shows/search/?q=${q}`;
+  const copyTitleForSearch = (item) => {
+    if (!item || !item.title) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(item.title).then(() => {
+        showToast(`Copied "${item.title}" — paste in LookMovie`);
+      }).catch(() => {});
+    }
   };
-
-  const getWatchUrl = (item) => item.media_type === 'tv' ? lookmovieTvUrl(item) : lookmovieSearchUrl(item);
 
   // --- Toast ---
   let toastTimer = null;
@@ -625,6 +624,7 @@
       const item = state.heroItems[state.heroIndex];
       if (!item) return;
       markKeepWatching(item);
+      copyTitleForSearch(item);
       window.open(getWatchUrl(item), '_blank', 'noopener');
     });
     document.getElementById('hero-trailer').addEventListener('click', () => openTrailer(state.heroItems[state.heroIndex]));
@@ -633,7 +633,10 @@
       if (item) openDetail(item);
     });
 
-    document.getElementById('detail-watch').addEventListener('click', () => markKeepWatching(state.activeDetail));
+    document.getElementById('detail-watch').addEventListener('click', () => {
+      markKeepWatching(state.activeDetail);
+      copyTitleForSearch(state.activeDetail);
+    });
     document.getElementById('detail-trailer').addEventListener('click', () => openTrailer(state.activeDetail));
     document.getElementById('detail-fav').addEventListener('click', () => toggleInList(getFavs, setFavs, 'Favorites'));
     document.getElementById('detail-watchlist').addEventListener('click', () => toggleInList(getWatchlist, setWatchlist, 'Watchlist'));
