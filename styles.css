@@ -770,6 +770,59 @@ button, input, select, a {
   margin-bottom: 14px;
 }
 
+.detail-primary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-cast, .btn-cast-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn-cast-next {
+  width: 100%;
+  background: rgba(249, 115, 22, 0.18);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  color: #fdba74;
+  font-size: 13.5px;
+  padding: 10px 14px;
+}
+
+.btn-cast:active, .btn-cast-next:active {
+  transform: scale(0.97);
+}
+
+.ep-cast-btn {
+  flex: 0 0 auto;
+  align-self: center;
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  background: rgba(249, 115, 22, 0.16);
+  color: #fdba74;
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ep-row.is-last-ep {
+  border-color: rgba(249, 115, 22, 0.55);
+  background: rgba(249, 115, 22, 0.08);
+}
+
 .detail-actions-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

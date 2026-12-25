@@ -79,13 +79,54 @@
 
   const getWatchUrl = () => 'https://lookmovie.ag/';
 
-  const copyTitleForSearch = (item) => {
-    if (!item || !item.title) return;
+  const copyTitleForSearch = (item, overrideText) => {
+    const text = overrideText || (item && item.title) || '';
+    if (!text) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(item.title).then(() => {
-        showToast(`Copied "${item.title}" — paste in LookMovie`);
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`Copied "${text}" — paste in LookMovie`);
       }).catch(() => {});
     }
+  };
+
+  const getShowCastProgress = () => loadJSON(pKey('cast_ep'), {});
+  const saveShowCastProgress = (tvId, season, episode) => {
+    const map = getShowCastProgress();
+    map[String(tvId)] = { season: Number(season), episode: Number(episode), updatedAt: Date.now() };
+    saveJSON(pKey('cast_ep'), map);
+  };
+
+  const openInWebVideoCaster = (item, season, episode) => {
+    if (!item) return;
+    const label = (season && episode) ? `${item.title} S${season} E${episode}` : item.title;
+    markKeepWatching(item);
+    if (item.media_type === 'tv' && season && episode) {
+      saveShowCastProgress(item.id, season, episode);
+      updateNextEpisodeButton(item);
+    }
+    copyTitleForSearch(item, label);
+    const targetUrl = encodeURIComponent('https://lookmovie.ag/');
+    const wvcUrl = `wvc-x-callback://open?url=${targetUrl}`;
+    // Launch Web Video Caster on iOS/Android
+    window.location.href = wvcUrl;
+  };
+
+  const updateNextEpisodeButton = (item) => {
+    const btn = document.getElementById('detail-cast-next');
+    if (!btn) return;
+    if (!item || item.media_type !== 'tv') {
+      btn.classList.add('hidden');
+      return;
+    }
+    const prog = getShowCastProgress()[String(item.id)];
+    if (!prog) {
+      btn.classList.add('hidden');
+      return;
+    }
+    const nextEp = prog.episode + 1;
+    btn.classList.remove('hidden');
+    btn.textContent = `⏭ Cast Next Episode (S${prog.season} E${nextEp})`;
+    btn.onclick = () => openInWebVideoCaster(item, prog.season, nextEp);
   };
 
   // --- Toast ---
@@ -474,6 +515,7 @@
     document.getElementById('detail-genres').textContent = '';
     document.getElementById('detail-watch').href = getWatchUrl(item);
     document.getElementById('detail-seasons-wrap').classList.add('hidden');
+    updateNextEpisodeButton(item);
     updateDetailActionButtons();
 
     try {
@@ -507,16 +549,24 @@
       try {
         const sd = await tmdb(`/tv/${tvId}/season/${sNum}`);
         box.innerHTML = '';
+        const prog = getShowCastProgress()[String(tvId)];
         (sd.episodes || []).forEach((ep) => {
+          const isLast = prog && Number(prog.season) === Number(sNum) && Number(prog.episode) === Number(ep.episode_number);
           const row = document.createElement('div');
-          row.className = 'ep-row';
+          row.className = `ep-row${isLast ? ' is-last-ep' : ''}`;
           row.innerHTML = `
             <div class="ep-num">${ep.episode_number}</div>
             <div class="ep-info">
-              <div class="ep-name">${escapeHtml(ep.name || `Episode ${ep.episode_number}`)}</div>
+              <div class="ep-name">${escapeHtml(ep.name || `Episode ${ep.episode_number}`)}${isLast ? ' • Last cast' : ''}</div>
               <div class="ep-desc">${escapeHtml(ep.overview || '')}</div>
             </div>
+            <button class="ep-cast-btn" type="button">Cast</button>
           `;
+          row.querySelector('.ep-cast-btn').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            openInWebVideoCaster(state.activeDetail, Number(sNum), Number(ep.episode_number));
+            loadSeason(sNum);
+          });
           box.appendChild(row);
         });
       } catch {
@@ -524,8 +574,12 @@
       }
     };
     sel.onchange = () => loadSeason(sel.value);
-    loadSeason(seasons[seasons.length - 1].season_number);
-    sel.value = String(seasons[seasons.length - 1].season_number);
+    const savedProg = getShowCastProgress()[String(tvId)];
+    const initialSeason = (savedProg && seasons.some((s) => Number(s.season_number) === Number(savedProg.season)))
+      ? savedProg.season
+      : seasons[seasons.length - 1].season_number;
+    loadSeason(initialSeason);
+    sel.value = String(initialSeason);
   };
 
   const updateDetailActionButtons = () => {
@@ -634,6 +688,9 @@
     document.getElementById('detail-watch').addEventListener('click', () => {
       markKeepWatching(state.activeDetail);
       copyTitleForSearch(state.activeDetail);
+    });
+    document.getElementById('detail-cast-wvc').addEventListener('click', () => {
+      openInWebVideoCaster(state.activeDetail);
     });
     document.getElementById('detail-trailer').addEventListener('click', () => openTrailer(state.activeDetail));
     document.getElementById('detail-fav').addEventListener('click', () => toggleInList(getFavs, setFavs, 'Favorites'));

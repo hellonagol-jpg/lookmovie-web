@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icon-512.png" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Profile Selector Screen -->
@@ -195,7 +195,11 @@
           </div>
         </div>
         <div class="detail-actions">
-          <a id="detail-watch" class="btn-primary full" href="https://lookmovie.ag/" target="_blank" rel="noopener">▶ Watch on LookMovie</a>
+          <div class="detail-primary-row">
+            <a id="detail-watch" class="btn-primary full" href="https://lookmovie.ag/" target="_blank" rel="noopener">▶ Watch Now</a>
+            <button id="detail-cast-wvc" class="btn-cast full" type="button">📺 Cast (WVC)</button>
+          </div>
+          <button id="detail-cast-next" class="btn-cast-next hidden" type="button">⏭ Cast Next Episode</button>
           <div class="detail-actions-row">
             <button id="detail-trailer" class="btn-secondary" type="button">Trailer</button>
             <button id="detail-fav" class="btn-secondary" type="button">★ Favorite</button>
@@ -225,6 +229,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
