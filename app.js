@@ -10,14 +10,8 @@
 
   const DEFAULT_PROFILES = [
     { id: 'justin', name: 'Justin', avatar: 'assets/avatars/ness.png' },
-    { id: 'jocelyn', name: 'Jocelyn', avatar: 'assets/avatars/wednesday.png' },
-    { id: 'kid1', name: 'Kirby', avatar: 'assets/avatars/kirby.png' },
-    { id: 'eleven', name: 'Eleven', avatar: 'assets/avatars/eleven.png' },
-    { id: 'jinx', name: 'Jinx', avatar: 'assets/avatars/jinx.png' },
-    { id: 'stitch', name: 'Stitch', avatar: 'assets/avatars/stitch.png' },
-    { id: 'rumi', name: 'Rumi', avatar: 'assets/avatars/rumi.png' },
-    { id: 'grinch', name: 'Grinch', avatar: 'assets/avatars/grinch.png' },
-    { id: 'pilgor', name: 'Pilgor', avatar: 'assets/avatars/pilgor.png' }
+    { id: 'jocelyn', name: 'Jocelyn', avatar: 'assets/avatars/jinx.png' },
+    { id: 'aurora', name: 'Aurora', avatar: 'assets/avatars/pilgor.png' }
   ];
 
   const GENRES = [
@@ -120,13 +114,17 @@
 
   // --- Profiles ---
   const initProfiles = () => {
-    state.profiles = loadJSON('lmw_profiles', DEFAULT_PROFILES);
+    const savedV2 = loadJSON('lmw_profiles_v2', null);
+    state.profiles = (Array.isArray(savedV2) && savedV2.length) ? savedV2 : DEFAULT_PROFILES.slice();
+    saveJSON('lmw_profiles_v2', state.profiles);
+    localStorage.removeItem('lmw_profiles');
     const savedId = localStorage.getItem('lmw_active_profile');
     const found = state.profiles.find((p) => p.id === savedId);
     renderProfileGrid();
     if (found) {
       selectProfile(found, true);
     } else {
+      localStorage.removeItem('lmw_active_profile');
       document.getElementById('profile-screen').classList.remove('hidden');
       document.getElementById('app-shell').classList.add('hidden');
     }
@@ -615,7 +613,7 @@
       const avatar = avatars[state.profiles.length % avatars.length];
       const next = { id: `p_${Date.now()}`, name, avatar };
       state.profiles.push(next);
-      saveJSON('lmw_profiles', state.profiles);
+      saveJSON('lmw_profiles_v2', state.profiles);
       renderProfileGrid();
       showToast(`Added ${name}`);
     });
@@ -672,7 +670,7 @@
       state.activeProfile.name = next;
       const idx = state.profiles.findIndex((p) => p.id === state.activeProfile.id);
       if (idx >= 0) state.profiles[idx].name = next;
-      saveJSON('lmw_profiles', state.profiles);
+      saveJSON('lmw_profiles_v2', state.profiles);
       renderProfileGrid();
       document.getElementById('settings-profile-label').textContent = `Signed in as ${next}`;
       showToast(`Renamed to ${next}`);
