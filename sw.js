@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lookmovie-pwa-v3';
+const CACHE_NAME = 'lookmovie-pwa-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -29,12 +29,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+    fetch(req).then((res) => {
       if (res && res.status === 200) {
         const copy = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
       }
       return res;
-    }).catch(() => cached))
+    }).catch(() => caches.match(req))
   );
 });
