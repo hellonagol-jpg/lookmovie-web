@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icon-512.png" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- Profile Selector Screen -->
@@ -72,7 +72,7 @@
             <h2 id="hero-title" class="hero-title">Loading…</h2>
             <p id="hero-overview" class="hero-overview"></p>
             <div class="hero-buttons">
-              <button id="hero-watch" class="btn-primary" type="button">▶ Watch Now</button>
+              <button id="hero-watch" class="btn-cast" type="button">📺 Cast to TV</button>
               <button id="hero-trailer" class="btn-secondary" type="button">Trailer</button>
               <button id="hero-info" class="btn-icon-round" type="button" aria-label="More info">i</button>
             </div>
@@ -134,10 +134,9 @@
         </div>
 
         <div class="settings-card">
-          <div class="settings-title">Playback Note</div>
+          <div class="settings-title">Casting</div>
           <p class="settings-desc">
-            Because this is a static web app hosted on GitHub Pages, browsers block direct cross-origin video streams from LookMovie.
-            Tapping <strong>Watch Now</strong> opens the title cleanly on <code>lookmovie.ag</code> in a new tab and saves it to this profile's Keep Watching shelf.
+            Tapping <strong>Cast to TV</strong> copies the title (or episode) and hands off directly to <strong>Web Video Caster</strong> on iPhone so you can cast straight to your Fire TV or smart TV.
           </p>
         </div>
 
@@ -195,10 +194,7 @@
           </div>
         </div>
         <div class="detail-actions">
-          <div class="detail-primary-row">
-            <a id="detail-watch" class="btn-primary full" href="https://lookmovie.ag/" target="_blank" rel="noopener">▶ Watch Now</a>
-            <button id="detail-cast-wvc" class="btn-cast full" type="button">📺 Cast (WVC)</button>
-          </div>
+          <button id="detail-cast-wvc" class="btn-cast full" type="button">📺 Cast to TV</button>
           <button id="detail-cast-next" class="btn-cast-next hidden" type="button">⏭ Cast Next Episode</button>
           <div class="detail-actions-row">
             <button id="detail-trailer" class="btn-secondary" type="button">Trailer</button>
@@ -229,6 +225,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

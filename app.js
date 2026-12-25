@@ -513,7 +513,6 @@
       ${item.year ? `<span class="badge badge-dark">${escapeHtml(item.year)}</span>` : ''}
     `;
     document.getElementById('detail-genres').textContent = '';
-    document.getElementById('detail-watch').href = getWatchUrl(item);
     document.getElementById('detail-seasons-wrap').classList.add('hidden');
     updateNextEpisodeButton(item);
     updateDetailActionButtons();
@@ -673,11 +672,7 @@
     });
 
     document.getElementById('hero-watch').addEventListener('click', () => {
-      const item = state.heroItems[state.heroIndex];
-      if (!item) return;
-      markKeepWatching(item);
-      copyTitleForSearch(item);
-      window.open(getWatchUrl(item), '_blank', 'noopener');
+      openInWebVideoCaster(state.heroItems[state.heroIndex]);
     });
     document.getElementById('hero-trailer').addEventListener('click', () => openTrailer(state.heroItems[state.heroIndex]));
     document.getElementById('hero-info').addEventListener('click', () => {
@@ -685,10 +680,6 @@
       if (item) openDetail(item);
     });
 
-    document.getElementById('detail-watch').addEventListener('click', () => {
-      markKeepWatching(state.activeDetail);
-      copyTitleForSearch(state.activeDetail);
-    });
     document.getElementById('detail-cast-wvc').addEventListener('click', () => {
       openInWebVideoCaster(state.activeDetail);
     });
