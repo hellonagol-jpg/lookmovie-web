@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LookMovie" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>LookMovie</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="assets/icon-512.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Profile Selector Screen -->
+  <div id="profile-screen" class="profile-screen hidden" aria-label="Who's watching?">
+    <div class="profile-screen-inner">
+      <div class="brand-lockup">
+        <span class="brand-look">Look</span><span class="brand-movie">MOVIE</span>
+      </div>
+      <h1 class="profile-heading">Who's watching?</h1>
+      <div id="profile-grid" class="profile-grid"></div>
+      <button id="btn-add-profile" class="ghost-pill" type="button">+ Add Profile</button>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-row">
+        <button id="btn-logo-home" class="brand-btn" type="button" aria-label="Go to Home">
+          <span class="brand-look">Look</span><span class="brand-movie">MOVIE</span>
+        </button>
+        <div class="header-actions">
+          <button id="btn-open-search" class="icon-circle" type="button" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+          <button id="btn-header-profile" class="avatar-btn" type="button" aria-label="Switch profile">
+            <img id="header-avatar" src="assets/avatars/ness.png" alt="Profile" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Category Pills -->
+      <nav class="chip-nav" aria-label="Categories">
+        <button class="cat-chip active" data-view="home" type="button">Home</button>
+        <button class="cat-chip" data-view="movies" type="button">Movies</button>
+        <button class="cat-chip" data-view="tv" type="button">TV Shows</button>
+        <button class="cat-chip" data-view="netflix" type="button"><span class="dot-n">N</span> Netflix</button>
+        <button class="cat-chip" data-view="prime" type="button"><span class="dot-p">▶</span> Prime</button>
+        <button class="cat-chip" data-view="favorites" type="button">★ Favs</button>
+        <button class="cat-chip" data-view="watchlist" type="button">Watchlist</button>
+      </nav>
+    </header>
+
+    <!-- Main Scroll Area -->
+    <main id="main-content" class="main-content">
+      <!-- Home View -->
+      <section id="view-home" class="app-view">
+        <div id="hero-banner" class="hero-banner">
+          <div class="hero-backdrop" id="hero-backdrop"></div>
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <div class="hero-badges">
+              <span id="hero-type" class="badge badge-red">FEATURED</span>
+              <span id="hero-rating" class="badge badge-gold">★ —</span>
+              <span id="hero-year" class="badge badge-dark">—</span>
+            </div>
+            <h2 id="hero-title" class="hero-title">Loading…</h2>
+            <p id="hero-overview" class="hero-overview"></p>
+            <div class="hero-buttons">
+              <button id="hero-watch" class="btn-primary" type="button">▶ Watch Now</button>
+              <button id="hero-trailer" class="btn-secondary" type="button">Trailer</button>
+              <button id="hero-info" class="btn-icon-round" type="button" aria-label="More info">i</button>
+            </div>
+            <div id="hero-dots" class="hero-dots" aria-label="Hero slides"></div>
+          </div>
+        </div>
+
+        <div id="home-shelves" class="shelves-container"></div>
+      </section>
+
+      <!-- Browse / Favorites / Watchlist View -->
+      <section id="view-grid" class="app-view hidden">
+        <div class="section-head">
+          <h2 id="grid-title" class="section-title">Movies</h2>
+          <div id="grid-sub" class="section-sub"></div>
+        </div>
+        <div id="genre-chips" class="genre-chips hidden"></div>
+        <div id="grid-container" class="poster-grid"></div>
+        <div id="grid-empty" class="empty-state hidden">Nothing here yet. Tap any title to add it.</div>
+      </section>
+
+      <!-- Search View -->
+      <section id="view-search" class="app-view hidden">
+        <div class="search-box-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="search-input" type="search" inputmode="search" placeholder="Search movies & TV shows…" autocomplete="off" />
+          <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search">✕</button>
+        </div>
+        <div id="recent-searches-wrap" class="recent-wrap hidden">
+          <div class="mini-label">Recent searches</div>
+          <div id="recent-searches" class="recent-chips"></div>
+        </div>
+        <div id="search-genre-chips" class="genre-chips"></div>
+        <div id="search-results" class="poster-grid"></div>
+        <div id="search-empty" class="empty-state hidden">No matches found.</div>
+      </section>
+
+      <!-- Settings View -->
+      <section id="view-settings" class="app-view hidden">
+        <div class="section-head">
+          <h2 class="section-title">Settings</h2>
+          <div class="section-sub" id="settings-profile-label"></div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">Install on iPhone</div>
+          <p class="settings-desc">
+            Open this page in <strong>Safari</strong>, tap the <strong>Share</strong> button, then choose
+            <strong>Add to Home Screen</strong>. It opens full-screen like a native app with its own icon.
+          </p>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">Profile</div>
+          <div class="settings-actions">
+            <button id="btn-switch-profile" class="btn-secondary" type="button">Switch Profile</button>
+            <button id="btn-rename-profile" class="btn-secondary" type="button">Rename Profile</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">Playback Note</div>
+          <p class="settings-desc">
+            Because this is a static web app hosted on GitHub Pages, browsers block direct cross-origin video streams from LookMovie.
+            Tapping <strong>Watch Now</strong> opens the title cleanly on <code>lookmovie.ag</code> in a new tab and saves it to this profile's Keep Watching shelf.
+          </p>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">History & Data</div>
+          <div class="settings-actions">
+            <button id="btn-clear-kw" class="btn-danger" type="button">Clear Keep Watching</button>
+            <button id="btn-clear-recent" class="btn-secondary" type="button">Clear Recent Searches</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar (iPhone-friendly) -->
+    <nav class="bottom-tabs" aria-label="Main navigation">
+      <button class="tab-btn active" data-view="home" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="tab-btn" data-view="search" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>Search</span>
+      </button>
+      <button class="tab-btn" data-view="favorites" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 3 15 9.2 21.8 10.1 16.9 14.8 18.1 21.5 12 18.3 5.9 21.5 7.1 14.8 2.2 10.1 9 9.2"/></svg>
+        <span>Favs</span>
+      </button>
+      <button class="tab-btn" data-view="watchlist" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>
+        <span>Watchlist</span>
+      </button>
+      <button class="tab-btn" data-view="settings" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Title Detail Modal -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-backdrop" data-close-modal="detail"></div>
+    <div class="modal-sheet">
+      <button class="modal-close" type="button" data-close-modal="detail" aria-label="Close">✕</button>
+      <div class="detail-hero">
+        <img id="detail-backdrop" src="" alt="" />
+        <div class="detail-hero-scrim"></div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-top">
+          <img id="detail-poster" class="detail-poster" src="" alt="" />
+          <div class="detail-meta">
+            <h2 id="detail-title" class="detail-title"></h2>
+            <div id="detail-tags" class="detail-tags"></div>
+            <div id="detail-genres" class="detail-genres"></div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <a id="detail-watch" class="btn-primary full" href="https://lookmovie.ag/" target="_blank" rel="noopener">▶ Watch on LookMovie</a>
+          <div class="detail-actions-row">
+            <button id="detail-trailer" class="btn-secondary" type="button">Trailer</button>
+            <button id="detail-fav" class="btn-secondary" type="button">★ Favorite</button>
+            <button id="detail-watchlist" class="btn-secondary" type="button">+ Watchlist</button>
+          </div>
+        </div>
+        <p id="detail-overview" class="detail-overview"></p>
+        <div id="detail-seasons-wrap" class="seasons-wrap hidden">
+          <div class="seasons-head">
+            <span class="mini-label">Seasons & Episodes</span>
+            <select id="detail-season-select" class="season-select" aria-label="Select season"></select>
+          </div>
+          <div id="detail-episodes" class="episodes-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trailer Modal -->
+  <div id="trailer-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Trailer">
+    <div class="modal-backdrop" data-close-modal="trailer"></div>
+    <div class="trailer-box">
+      <button class="modal-close" type="button" data-close-modal="trailer" aria-label="Close trailer">✕</button>
+      <div id="trailer-frame-wrap" class="trailer-frame-wrap"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
