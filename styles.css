@@ -776,19 +776,13 @@ button, input, select, a {
   gap: 8px;
 }
 
-.btn-cast, .btn-cast.full {
-  width: 100%;
-  padding: 13px 18px;
-  font-size: 15px;
-}
-
-.btn-cast-next {
+.btn-cast, .btn-cast-next {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   border-radius: 12px;
-  padding: 12px 14px;
+  padding: 12px 18px;
   font-size: 14px;
   font-weight: 800;
   border: 0;
